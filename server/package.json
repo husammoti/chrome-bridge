@@ -1,0 +1,23 @@
+{
+  "name": "chrome-bridge-server",
+  "version": "1.0.0",
+  "description": "WebSocket + MCP bridge for controlling a Chrome browser via MV3 extension",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.mjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/husammoti/chrome-bridge.git"
+  },
+  "scripts": {
+    "start": "node src/index.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "ws": "^8.18.0",
+    "zod": "^3.24.1"
+  }
+}

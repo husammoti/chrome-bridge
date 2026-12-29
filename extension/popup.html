@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chrome Bridge</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>Chrome Bridge</h1>
+      <p class="subtitle">MCP Remote Chrome Control</p>
+    </div>
+    <span id="statusBadge" class="badge badge-off">Disconnected</span>
+  </header>
+
+  <section class="card controls-card">
+    <div class="row-between">
+      <div>
+        <div class="label-strong">Allow AI Control</div>
+        <div class="hint" id="metaLine">Agent Tab: none · Debuggers: 0</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="enabledToggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div id="errorBanner" class="error-banner hidden"></div>
+    <button id="emergencyBtn" class="btn btn-danger" type="button">
+      Emergency Pause &amp; Detach All
+    </button>
+  </section>
+
+  <section class="card">
+    <h2>Connection &amp; Safety</h2>
+    <label class="field">
+      <span>Bridge WebSocket URL</span>
+      <input id="wsUrlInput" type="text" placeholder="ws://127.0.0.1:9333/ws" spellcheck="false" />
+    </label>
+
+    <label class="field">
+      <span>Auth Token</span>
+      <div class="token-row">
+        <input id="tokenInput" type="password" placeholder="Paste your CHROME_BRIDGE_TOKEN" spellcheck="false" />
+        <button id="toggleTokenBtn" class="btn btn-ghost" type="button">Show</button>
+      </div>
+    </label>
+
+    <label class="checkbox-row">
+      <input id="allowEvalInput" type="checkbox" />
+      <span>Allow JavaScript evaluation (<code>chrome_eval</code>)</span>
+    </label>
+
+    <label class="field">
+      <span>Domain Filter Mode</span>
+      <select id="domainModeInput">
+        <option value="blocklist">Blocklist (block listed domains, allow others)</option>
+        <option value="allowlist">Allowlist (allow ONLY listed domains)</option>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Domains (one per line, e.g. <code>example.com</code> or <code>*.bank.com</code>)</span>
+      <textarea id="domainsInput" rows="3" placeholder="1password.com&#10;chase.com" spellcheck="false"></textarea>
+    </label>
+
+    <div class="actions-row">
+      <button id="saveBtn" class="btn btn-primary" type="button">Save &amp; Reconnect</button>
+      <span id="saveMsg" class="save-msg"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row-between">
+      <h2>Recent Activity</h2>
+      <button id="clearLogsBtn" class="btn-link" type="button">Clear</button>
+    </div>
+    <ul id="activityList" class="activity-list"></ul>
+  </section>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

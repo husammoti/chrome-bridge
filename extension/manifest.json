@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome Bridge (MCP)",
+  "version": "1.0.0",
+  "description": "Connects Chrome to any MCP client (Claude Code, Antigravity, Cursor, etc.) to inspect and automate tabs in the background or foreground over an authenticated WebSocket bridge.",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "scripting",
+    "debugger",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Chrome Bridge",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
