@@ -1,0 +1,47 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ["20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Install server deps
+        run: cd server && npm ci
+      - name: Check JSON manifests, referenced assets, and JS/MJS syntax
+        run: |
+          node -e '
+          const fs = require("fs");
+          const path = require("path");
+          const manifest = JSON.parse(fs.readFileSync("extension/manifest.json", "utf8"));
+          JSON.parse(fs.readFileSync("server/package.json", "utf8"));
+          const refs = [];
+          if (manifest.background?.service_worker) refs.push(manifest.background.service_worker);
+          if (manifest.action?.default_popup) refs.push(manifest.action.default_popup);
+          for (const v of Object.values(manifest.icons || {})) refs.push(v);
+          for (const r of refs) {
+            const p = path.join("extension", r);
+            if (!fs.existsSync(p)) throw new Error("Missing manifest asset: " + p);
+          }
+          console.log("OK manifests &", refs.length, "assets");
+          '
+          count=0
+          for f in extension/*.js server/src/*.mjs server/src/*.js; do
+            [ -f "$f" ] || continue
+            node --check "$f"
+            echo "OK JS: $f"
+            count=$((count + 1))
+          done
+          test "$count" -gt 0 || { echo "No JS/MJS files matched" >&2; exit 1; }
